@@ -1,6 +1,7 @@
 Imports System
 Imports System.Collections.Generic
 Imports System.Drawing
+Imports System.Drawing.Drawing2D
 Imports System.Drawing.Imaging
 Imports System.Globalization
 Imports System.Runtime.InteropServices
@@ -474,11 +475,27 @@ Partial Public Class Form1
 
     Private Sub DrawMinimap(g As Graphics)
         Dim cell As Integer = If(MAP_W > 16, 6, 10)
-        Dim ox As Integer = WIN_W - MAP_W * cell - 14
-        Dim oy As Integer = 14
+
+        ' Ban kinh panel phai du lon de chua CA ban do LAN vong bo lon nhat (ZONE_RADII(0)),
+        ' vi vong bo dau tran co the lon hon nua ban do (vd 24 > 32/2=16) - truoc day panel
+        ' chi tinh vua khop luoi ban do nen vong bo ve tran ra ngoai nen, trong "khong mo het".
+        Dim halfMapPx As Single = Math.Max(MAP_W, MAP_H) * cell / 2.0F
+        Dim maxZonePx As Single = CSng(ZONE_RADII(0) * cell)
+        Dim panelR As Single = Math.Max(halfMapPx, maxZonePx) + 6.0F
+
+        Dim cx As Single = WIN_W - panelR - 14
+        Dim cy As Single = panelR + 14
+        Dim ox As Single = cx - MAP_W * cell / 2.0F
+        Dim oy As Single = cy - MAP_H * cell / 2.0F
+
+        Dim oldClip As Region = g.Clip
+        Using clipPath As New GraphicsPath()
+            clipPath.AddEllipse(cx - panelR, cy - panelR, panelR * 2, panelR * 2)
+            g.SetClip(clipPath, CombineMode.Replace)
+        End Using
 
         Using bg As New SolidBrush(Color.FromArgb(180, 0, 0, 0))
-            g.FillRectangle(bg, ox - 4, oy - 4, MAP_W * cell + 8, MAP_H * cell + 8)
+            g.FillEllipse(bg, cx - panelR, cy - panelR, panelR * 2, panelR * 2)
         End Using
 
         For y As Integer = 0 To MAP_H - 1
@@ -545,6 +562,9 @@ Partial Public Class Form1
                 End Using
             Next
         End If
+
+        g.SetClip(oldClip, CombineMode.Replace)
+        oldClip.Dispose()
     End Sub
 
     Protected Overrides Sub Dispose(disposing As Boolean)

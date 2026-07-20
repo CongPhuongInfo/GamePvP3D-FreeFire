@@ -113,142 +113,36 @@ Partial Public Class Form1
         SpawnDecorations()
     End Sub
 
-    ' ---- Map 0: Me Cung Co - giu nguyen y het ban goc, dem them tuong o phan 32x32 moi ----
+    ' ---- Map 0/1/2: Me Cung Co, Rung Mo, Hang Da Reu - sinh me cung TU DONG bang
+    ' thuat toan recursive backtracker, lap day trong 32x32 (truoc day chi la mang
+    ' 16x16 goc dem them tuong o nua duoi/nua phai cho du 32x32, nen khu vuc choi
+    ' thuc te rat nho). Moi map dung 1 SEED CO DINH rieng (xem GenerateMazeLayout /
+    ' GenerateMazeTorches o cuoi file) nen ket qua sinh ra GIONG HET NHAU moi lan
+    ' chay - khong bi doi map ngau nhien giua cac lan mo game.
     Private Shared Function Layout_MeCungCo() As Integer(,)
-        Return New Integer(,) {
-                    {7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 0, 0, 0, 5, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 0, 7, 0, 0, 0, 0, 0, 7, 0, 0, 0, 7, 0, 0, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 0, 0, 7, 0, 0, 7, 0, 0, 0, 7, 0, 0, 0, 0, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 0, 0, 0, 0, 0, 7, 0, 7, 0, 0, 0, 7, 7, 0, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 7, 0, 7, 0, 0, 0, 0, 7, 0, 7, 0, 0, 0, 0, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 0, 0, 7, 0, 7, 0, 0, 0, 0, 7, 0, 7, 0, 0, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 0, 0, 0, 0, 7, 0, 3, 7, 0, 0, 0, 7, 0, 0, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 0, 7, 0, 7, 0, 7, 0, 7, 0, 7, 0, 0, 7, 0, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 0, 0, 0, 7, 0, 0, 4, 7, 0, 0, 0, 0, 7, 0, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 0, 7, 0, 0, 0, 7, 0, 0, 0, 7, 7, 0, 0, 0, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 7, 0, 0, 7, 0, 0, 0, 7, 0, 0, 0, 0, 0, 6, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 0, 0, 7, 0, 0, 7, 0, 0, 0, 7, 0, 7, 0, 0, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
-        }
+        Return GenerateMazeLayout(1001)
     End Function
 
     Private Shared Function Torches_MeCungCo() As TorchLight()
-        Return New TorchLight() {
-            New TorchLight With {.X = 8.5, .Y = 1.5, .Radius = 4.5, .FlickerSeed = 0.0},
-            New TorchLight With {.X = 8.5, .Y = 11.5, .Radius = 4.5, .FlickerSeed = 2.3},
-            New TorchLight With {.X = 2.5, .Y = 8.5, .Radius = 3.5, .FlickerSeed = 4.1}
-        }
+        Return GenerateMazeTorches(1001)
     End Function
 
     ' ---- Map 1: Rung Mo ----
     Private Shared Function Layout_RungMo() As Integer(,)
-        Return New Integer(,) {
-                    {7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 0, 0, 0, 0, 7, 0, 0, 0, 7, 0, 7, 0, 7, 0, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 7, 7, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 7, 0, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 0, 3, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 0, 0, 0, 7, 0, 0, 0, 7, 0, 4, 0, 0, 0, 0, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 6, 0, 0, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 7, 0, 0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 0, 0, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 7, 0, 0, 0, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 7, 0, 0, 0, 0, 0, 0, 3, 7, 0, 7, 0, 0, 7, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 7, 0, 7, 0, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 7, 0, 0, 4, 0, 0, 5, 7, 0, 0, 0, 0, 0, 7, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 7, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
-        }
+        Return GenerateMazeLayout(2002)
     End Function
 
     Private Shared Function Torches_RungMo() As TorchLight()
-        Return New TorchLight() {
-            New TorchLight With {.X = 9.5, .Y = 7.5, .Radius = 4.5, .FlickerSeed = 0.0},
-            New TorchLight With {.X = 3.5, .Y = 3.5, .Radius = 4.0, .FlickerSeed = 2.7},
-            New TorchLight With {.X = 1.5, .Y = 12.5, .Radius = 3.5, .FlickerSeed = 5.2}
-        }
+        Return GenerateMazeTorches(2002)
     End Function
 
     ' ---- Map 2: Hang Da Reu ----
     Private Shared Function Layout_HangDaReu() As Integer(,)
-        Return New Integer(,) {
-                    {7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 0, 0, 0, 0, 7, 0, 0, 0, 7, 0, 0, 7, 7, 0, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 7, 0, 7, 0, 0, 7, 3, 0, 0, 0, 7, 0, 0, 0, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 0, 0, 5, 0, 0, 7, 7, 0, 0, 0, 0, 0, 0, 7, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 0, 0, 7, 0, 0, 3, 7, 0, 0, 7, 0, 0, 0, 0, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 7, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 0, 7, 0, 7, 0, 0, 0, 7, 0, 0, 0, 0, 0, 7, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 7, 0, 0, 0, 0, 0, 7, 6, 0, 0, 0, 0, 0, 0, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 7, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 7, 7, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 0, 0, 7, 7, 0, 0, 0, 0, 0, 0, 7, 7, 0, 0, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 0, 4, 0, 0, 7, 0, 0, 0, 7, 7, 0, 0, 0, 7, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 0, 7, 0, 7, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 7, 0, 0, 0, 7, 7, 0, 0, 7, 0, 4, 0, 0, 0, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-                    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
-        }
+        Return GenerateMazeLayout(3003)
     End Function
 
     Private Shared Function Torches_HangDaReu() As TorchLight()
-        Return New TorchLight() {
-            New TorchLight With {.X = 8.5, .Y = 1.5, .Radius = 4.0, .FlickerSeed = 1.1},
-            New TorchLight With {.X = 13.5, .Y = 6.5, .Radius = 4.0, .FlickerSeed = 3.4},
-            New TorchLight With {.X = 14.5, .Y = 1.5, .Radius = 3.5, .FlickerSeed = 6.0}
-        }
+        Return GenerateMazeTorches(3003)
     End Function
 
     ' ---- Map 3: Canh Dong Rong - khong gian mo 32x32, vien rung thua bao quanh,
@@ -297,6 +191,136 @@ Partial Public Class Form1
         ' Ngoai troi ban ngay: khong dung den duoc, anh sang la fog nen co dinh
         ' (mau suong xanh xam nhat da khai bao san trong Form1.vb).
         Return New TorchLight() {}
+    End Function
+
+    ' =====================================================================
+    '  SINH ME CUNG TU DONG (dung cho Map 0/1/2 ben tren) - thuat toan
+    '  "recursive backtracker" chay tren luoi o logic (MAP_W-1)\2 x (MAP_H-1)\2,
+    '  moi o logic chiem 1 vi tri le (1,3,5,...) trong grid 32x32, tuong nam
+    '  giua 2 o (vi tri chan). Ket qua la 1 me cung "cay" (chi 1 duong duy nhat
+    '  giua 2 diem bat ky), sau do PHA BOT ~10% tuong con giua 2 o san de tao
+    '  vong lap (do choi bot bi dan vao ngo cut, giong cach cac map cu duoc ve
+    '  tay truoc day). Cuoi cung rai rac vat can (3=kien hang nhay qua, 4=khe
+    '  chui cui qua, 5/6=buc thap/cao di xuyen) tren cac o san.
+    '  QUAN TRONG: dung SEED CO DINH (Random(seed)) nen ket qua GIONG HET NHAU
+    '  moi lan chay game - khong bi doi map ngau nhien giua cac lan mo lai.
+    ' =====================================================================
+    Private Shared Function GenerateMazeLayout(seed As Integer) As Integer(,)
+        Dim grid(MAP_H - 1, MAP_W - 1) As Integer
+        For y As Integer = 0 To MAP_H - 1
+            For x As Integer = 0 To MAP_W - 1
+                grid(y, x) = 7
+            Next
+        Next
+
+        Dim rows As Integer = (MAP_H - 1) \ 2
+        Dim cols As Integer = (MAP_W - 1) \ 2
+        Dim visited(rows - 1, cols - 1) As Boolean
+        Dim rnd As New Random(seed)
+
+        Dim dr() As Integer = {-1, 1, 0, 0}
+        Dim dc() As Integer = {0, 0, -1, 1}
+
+        Dim stack As New Stack(Of Point)
+        visited(0, 0) = True
+        grid(1, 1) = 0
+        stack.Push(New Point(0, 0)) ' Point.X = cot logic, Point.Y = hang logic
+
+        While stack.Count > 0
+            Dim cur As Point = stack.Peek()
+            Dim options As New List(Of Integer)
+            For i As Integer = 0 To 3
+                Dim nr As Integer = cur.Y + dr(i)
+                Dim nc As Integer = cur.X + dc(i)
+                If nr >= 0 AndAlso nr < rows AndAlso nc >= 0 AndAlso nc < cols AndAlso Not visited(nr, nc) Then
+                    options.Add(i)
+                End If
+            Next
+            If options.Count > 0 Then
+                Dim pick As Integer = options(rnd.Next(options.Count))
+                Dim nr As Integer = cur.Y + dr(pick)
+                Dim nc As Integer = cur.X + dc(pick)
+                grid(cur.Y * 2 + 1 + dr(pick), cur.X * 2 + 1 + dc(pick)) = 0 ' pha tuong giua 2 o
+                grid(nr * 2 + 1, nc * 2 + 1) = 0
+                visited(nr, nc) = True
+                stack.Push(New Point(nc, nr))
+            Else
+                stack.Pop()
+            End If
+        End While
+
+        ' Pha bot ~10% tuong con lai giua 2 o san de tao vong lap
+        Const braidChance As Double = 0.1
+        For y As Integer = 1 To MAP_H - 2
+            For x As Integer = 1 To MAP_W - 2
+                If grid(y, x) = 7 Then
+                    Dim betweenH As Boolean = (y Mod 2 = 1) AndAlso (x Mod 2 = 0) AndAlso grid(y, x - 1) = 0 AndAlso grid(y, x + 1) = 0
+                    Dim betweenV As Boolean = (x Mod 2 = 1) AndAlso (y Mod 2 = 0) AndAlso grid(y - 1, x) = 0 AndAlso grid(y + 1, x) = 0
+                    If (betweenH OrElse betweenV) AndAlso rnd.NextDouble() < braidChance Then
+                        grid(y, x) = 0
+                    End If
+                End If
+            Next
+        Next
+
+        ' Rai rac vat can tren o san (tru vung gan spawn (1,1) de khong ket loi ra)
+        Dim floorCells As New List(Of Point)
+        For y As Integer = 1 To MAP_H - 2
+            For x As Integer = 1 To MAP_W - 2
+                If grid(y, x) = 0 AndAlso Not (x <= 2 AndAlso y <= 2) Then floorCells.Add(New Point(x, y))
+            Next
+        Next
+        Dim decorTypes() As Integer = {3, 4, 5, 6}
+        Dim decorCount As Integer = floorCells.Count \ 35
+        For i As Integer = 1 To decorCount
+            If floorCells.Count = 0 Then Exit For
+            Dim idx As Integer = rnd.Next(floorCells.Count)
+            Dim p As Point = floorCells(idx)
+            floorCells.RemoveAt(idx)
+            grid(p.Y, p.X) = decorTypes(rnd.Next(decorTypes.Length))
+        Next
+
+        Return grid
+    End Function
+
+    ' Rai duoc trong cac hanh lang cua me cung sinh tu Layout tuong ung (CUNG SEED
+    ' nen luon khop dung vi tri o san). So luong ti le theo dien tich san, giu
+    ' khoang cach toi thieu giua cac den de anh sang trai deu khap me cung.
+    Private Shared Function GenerateMazeTorches(seed As Integer) As TorchLight()
+        Dim grid As Integer(,) = GenerateMazeLayout(seed)
+        Dim rnd As New Random(seed * 7 + 13)
+
+        Dim floorCells As New List(Of Point)
+        For y As Integer = 1 To MAP_H - 2
+            For x As Integer = 1 To MAP_W - 2
+                If grid(y, x) = 0 Then floorCells.Add(New Point(x, y))
+            Next
+        Next
+        If floorCells.Count = 0 Then Return New TorchLight() {}
+
+        Dim targetCount As Integer = Math.Max(6, floorCells.Count \ 45)
+        Dim result As New List(Of TorchLight)
+        Dim attempts As Integer = 0
+        While result.Count < targetCount AndAlso attempts < targetCount * 25
+            attempts += 1
+            Dim p As Point = floorCells(rnd.Next(floorCells.Count))
+            Dim tooClose As Boolean = False
+            For Each t As TorchLight In result
+                If Math.Abs(t.X - (p.X + 0.5)) < 3.0 AndAlso Math.Abs(t.Y - (p.Y + 0.5)) < 3.0 Then
+                    tooClose = True
+                    Exit For
+                End If
+            Next
+            If Not tooClose Then
+                result.Add(New TorchLight With {
+                    .X = p.X + 0.5,
+                    .Y = p.Y + 0.5,
+                    .Radius = 3.5 + rnd.NextDouble() * 1.5,
+                    .FlickerSeed = rnd.NextDouble() * 6.0
+                })
+            End If
+        End While
+        Return result.ToArray()
     End Function
 
 End Class
